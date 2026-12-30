@@ -1,2 +1,7 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Keep the verified 0.8.5 generator identical on Windows and Unix.
+GP200_Custom_0.8.5.html text eol=lf
+# Keep SDK downloads byte-identical across checkouts.
+FXLab-Open-SDK/*.pdf binary
+FXLab-Open-SDK/*.zip binary

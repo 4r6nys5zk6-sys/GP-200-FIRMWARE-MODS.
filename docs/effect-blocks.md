@@ -4,11 +4,9 @@
 This walkthrough shows an example of adding **Auto Swell** to preset **01-A (It’s GP-200)** while keeping the existing noise gate. Both effects belong to the **NR** family. 
 You can use the same family more than once, as long as the preset has enough DSP capacity.
 
+https://github.com/user-attachments/assets/5325ce1e-f967-4a67-a132-27fcc1ac0032
 
-
-https://github.com/user-attachments/assets/908e7db7-0f53-4354-8bd1-8ef4a021d0a3
-
-
+[Video · Add an effect block (0:35)](assets/GP200-Effect-Blocks-EN.mp4) · [Download MP4](assets/GP200-Effect-Blocks-EN.mp4?raw=true)
 
 ## 1. Open the effect chain
 
@@ -72,4 +70,4 @@ If the selected block already belongs to the family you want, skip this step.
 > [!TIP]
 > If two blocks have the same label, use the blue outline and **Current Effect** to identify the one you are editing. In this example, the right-hand NR block is Auto Swell.
 
-*Screenshots captured from the GP-200 ROM emulator running custom firmware 0.8.1.*
+*The screenshots show an earlier interface. Colors and labels may differ on your pedal.*

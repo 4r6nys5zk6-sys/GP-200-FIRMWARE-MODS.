@@ -6,14 +6,9 @@ Example of adding a quieter snare between beats 2 and 3 of **Classic Rock 1**. Y
 > [!IMPORTANT]
 > **SAVE in Drum Grid writes the drum bank. Use a pattern you are comfortable changing.**
 
+https://github.com/user-attachments/assets/a5fb87cd-5086-4092-88f0-d9f651033577
 
-
-
-https://github.com/user-attachments/assets/62c2ed4d-da0d-4ae3-b209-359019fff493
-
-
-
-
+[Video · Edit a drum pattern (2:51)](assets/GP200-Drum-Grid-EN.mp4) · [Download MP4](assets/GP200-Drum-Grid-EN.mp4?raw=true)
 
 ## 1. Open the grid
 

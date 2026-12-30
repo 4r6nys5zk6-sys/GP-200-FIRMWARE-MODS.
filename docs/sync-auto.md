@@ -2,11 +2,9 @@
 
 Use **Auto** when you want the first phrase to set the tempo. In this example you play one bar in 4/4, correct the estimated bar count and add drums and overdubs. To record against a preset tempo from the first note, see [Sync On](sync-on.md).
 
+https://github.com/user-attachments/assets/a0adc19c-03bb-4bfa-b8b8-bc9a90f9c402
 
-
-https://github.com/user-attachments/assets/c312bdf1-e97b-45fa-b20f-993ccffb9a6b
-
-
+[Video · Looper Sync Auto (2:51)](assets/GP200-Looper-Sync-Auto-EN.mp4) · [Download MP4](assets/GP200-Looper-Sync-Auto-EN.mp4?raw=true)
 
 ## 1. Open the Looper
 

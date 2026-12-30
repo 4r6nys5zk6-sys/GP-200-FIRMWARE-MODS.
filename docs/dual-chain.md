@@ -2,12 +2,9 @@
 
 Split preset **01-A** into two parallel paths. **A** runs **NAM → EQ** and **B** runs **AMP → CAB**. Both paths feed the same output. This example saves the result in **01-B**.
 
-<br>
+https://github.com/user-attachments/assets/af31792b-0b73-4f4e-9256-fcef358a45a3
 
-
-https://github.com/user-attachments/assets/4cfbd78d-3a2b-4fde-826b-b90e080bb6e0
-
-
+[Video · Build a dual-path preset (2:05)](assets/GP200-Parallel-Chain-EN.mp4) · [Download MP4](assets/GP200-Parallel-Chain-EN.mp4?raw=true)
 
 ## 1. Enable CHAIN
 

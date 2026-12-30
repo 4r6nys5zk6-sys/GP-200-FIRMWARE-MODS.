@@ -5,11 +5,9 @@
 
 Example of recording against a **120 BPM** preset in **4/4** with the drums off. Compare two takes, then learn how to undo the last layer or retry a pass while recording. To set the tempo from a free first take, see [Sync Auto](sync-auto.md).
 
+https://github.com/user-attachments/assets/b5cde7b2-6f2b-4479-b698-ad1e435185ce
 
-
-https://github.com/user-attachments/assets/8f92db65-7e9f-4d84-9428-3d76817c775f
-
-
+[Video · Looper Sync On, Undo and Redo (3:29)](assets/GP200-Looper-Sync-EN-Reading.mp4) · [Download MP4](assets/GP200-Looper-Sync-EN-Reading.mp4?raw=true)
 
 ## 1. Prepare the Looper
 
@@ -100,5 +98,4 @@ To retry, leave the switches alone. Recording restarts at the beginning of the l
 
 ---
 
-*Screenshots from the GP-200 ROM emulator · GP200-Looper-Sync-EN-Reading.mp4*
-
+*The screenshots follow the steps shown in the video above.*

@@ -1,13 +1,11 @@
-
 # Using NAM files
 
-**Valeton GP-200 · Custom firmware 0.8.1** 
+**Valeton GP-200 · Custom 0.8.5**
 
-* Load NAM A2 files when generating the custom firmware or use the [Custom editor](https://github.com/Goaltoday/GP200_Custom_Editor)
-* Only NAM A2 files are supported.
-* NAM A2 Lite uses approximately **55% of the available DSP budget**, leaving enough processing capacity for many conventional effect chains.
-* However, some effects consume DSP resources even when switched off.
-* Select the NAM BLOCK on the familiy selector. Then choose between the uploaded NAM.
+* Add up to **32 NAM A2 Lite models at 48 kHz** with the [firmware generator](../README.md#choose-your-nam-catalog) or the [Custom Editor](https://github.com/Goaltoday/GP200_Custom_Editor).
+* In the effect family selector, choose **NAM** and select a model from your catalog.
+* Each preset can have one NAM block, even if the block is bypassed.
+* Check **DSP Load** with your preset active. Some effects use processing power even when switched off.
 
 ![NAM block selection](../assets/NAM.PNG)
 
@@ -23,7 +21,7 @@ These effects can reduce the available DSP headroom even when bypassed.
 
 #### Recommended Input/Output settings
 
-Until a complete calibration is available, the suggested starting values are:
+Start with these levels and adjust them for your instrument.
 
 | Parameter | Value |
 |---|---:|

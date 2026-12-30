@@ -1,9 +1,9 @@
-# FX Lab: Build and load custom effects on the GP-200
+# Build and load FX Lab effects on the GP-200
 
-**Valeton GP-200 · Custom firmware 0.8.4**
+**Valeton GP-200 · Custom 0.8.5 · FX Lab Open SDK 1.2**
 
-**FX Lab** lets you create your own guitar effects and load them directly onto the GP-200 over USB. 
-The **FX Lab Open SDK** is a set of guidelines, templates and tools for building effects that the GP-200 can run. 
+**FX Lab** lets you create your own guitar effects and load them directly onto the GP-200 over USB.
+The **FX Lab Open SDK** is a set of guidelines, templates and tools for building effects that the GP-200 can run.
 It defines how to process audio, expose controls on the pedal and declare how much memory an effect needs.
 
 1. **Write** the effect in C on your computer, starting from a working example.
@@ -17,9 +17,13 @@ It defines how to process audio, expose controls on the pedal and declare how mu
 
 ## 1. Get an effect
 
-Use a `.fxlab` file you already have or download the [FX Lab Open SDK ZIP](../FXLab-Open-SDK-1.0/FXLab-Open-SDK-1.0.zip) and extract it. The ZIP includes a ready-to-use example in `prebuilt/DropTune/DropTune.fxlab`. You can skip `Install.cmd` to try it.
+Use a `.fxlab` file you already have or download the [FX Lab Open SDK ZIP](../FXLab-Open-SDK/FXLab-Open-SDK.zip) and extract it. You can load any of the seven effects in `prebuilt/` without running `Install.cmd`. The examples include Drop Tune, Stereo Chorus, VCA Studio, Tape Stereo, Auto Wah, Pattern Slicer and Tape Stop.
 
-Custom 0.8.4 already includes **Drop Tune** in the **PRE** family. If you only want that sound, select the built-in version and keep your other effects. The example below is for learning how to load a package.
+The following steps use `prebuilt/DropTune/DropTune.fxlab`.
+
+Custom 0.8.5 already includes **Drop Tune** in the **PRE** family. If you only want that sound, select the built-in version and keep your other effects. The example below is for learning how to load a package.
+
+**Upgrading the SDK?** Extract it into a new folder and read `CHANGES.md`. Keep the original `.fxlab` files for your presets and Scenes. Rebuilding an effect can change its ID.
 
 ## 2. Connect the GP-200
 
@@ -29,6 +33,8 @@ Custom 0.8.4 already includes **Drop Tune** in the **PRE** family. If you only w
 4. Click **Browse…** and select your `.fxlab` file.
 
 ## 3. Choose what to replace
+
+The catalog has 124 possible positions. A size match only checks storage space. The rest of the preset determines whether the pedal can run the effect.
 
 The **Destination** column shows the original effect and its position. Check **Installed** to see what is there now. Use **Search** to find a model or **Available only** to narrow the list.
 
@@ -48,7 +54,7 @@ For example, the supplied Drop Tune package fits in **PRE → S-Comp**. Only use
 1. Select the destination and click **Install effect**. Check the old and new effect names before confirming.
 2. Keep the GP-200 powered on and connected. Leave the controls alone until the editor reports **installed and verified**.
 3. Start with the volume low. Open a block, select the same family and position, and enable the new effect. Look for the **FX LAB** label in the editor.
-4. Adjust the controls and compare the sound with the block on and off. Press **SAVE** on the GP-200 if you want to keep this setup in the preset.
+4. Adjust the controls and compare the sound with the block on and off. To keep the setup in a specific Scene, select that Scene in Scenes mode, edit it and confirm **SAVE** on the pedal. See [saving Scenes](scenes.md#save-a-scene-on-custom-085).
 
 For the Drop Tune example, select the replacement at the former S-Comp position. Set **Drop** to **2** and **Mix** to **100**. Play an open low E. You should hear a D.
 
@@ -59,9 +65,9 @@ For the Drop Tune example, select the replacement at the former S-Comp position.
 
 1. Close the Custom Editor and any other app using the GP-200 MIDI ports. Open `loader/FXLab-USB.html` from the extracted ZIP in Chrome or Edge.
 2. Click **Enable USB MIDI** and allow MIDI and SysEx access. Select the GP-200 for both input and output.
-3. Click **Check FX Lab**. Confirm that your pedal is running Custom 0.8.4 with FX Lab before ticking the confirmation box.
-4. Choose the `.fxlab` file and the destination. The loader lists factory names, so check whether you have already replaced that effect.
-5. Click **Replace effect**, confirm and wait for **Saved**. Close the loader before reconnecting the editor, then click **Refresh** in **Load FX Lab**.
+3. Click **Check FX Lab**. Verify that you installed Custom 0.8.5 with FX Lab support before ticking the box. A successful catalog read alone cannot identify the firmware version.
+4. Review **Pedal catalog** to see the current effect next to its factory position. **Show all positions** includes factory effects. Select your `.fxlab` file and an available destination. A CRC32 match warns about a possible duplicate and blocks a redundant write to the same position.
+5. Click **Replace effect**, review both names and confirm. Keep USB and power connected until **Saved and verified** appears. The catalog refreshes automatically. If the result is uncertain, click **Check FX Lab** before doing anything else. Close the loader before reconnecting the editor, then click **Refresh** in **Load FX Lab**.
 
 ## Optional: Build your own effect
 
@@ -80,8 +86,10 @@ The first command creates `projects/MyDrive` from the Drive template. Run it onl
 | `parameters.json` | The controls you can adjust on the GP-200. |
 | `project.json` | Resource requirements, limits and audio references for testing. |
 
-After **PASS**, open the output folder printed in the console. Inside **MyDrive**, select `effect.fxlab` for upload. Follow steps 2–4 above to try it on the pedal.
+After **PASS**, open the **MyDrive** folder in the output directory printed in the console. Review `report.json` for audio checks and estimated DSP and `destinos.json` for storage compatibility. Follow steps 2–4 to install `effect.fxlab`. Include `LICENSES.txt` if you share the effect.
+
+The SDK stores an estimate of peak DSP use for one active instance in the `.fxlab` file. Check **DSP Load** on the GP-200 with the full preset active to see the total load.
 
 To try a change, edit the project and run `.\fx.cmd build MyDrive` again. Before uploading the new version, switch to a preset that does not use the effect. Choose the same destination to replace the previous version.
 
-See the [FX Lab Quick Start PDF](../FXLab-Open-SDK-1.0/FXLab-Open-SDK-1.0-Quick-Start-GP200.pdf) for more examples and testing instructions.
+See the [FX Lab Quick Start PDF](../FXLab-Open-SDK/FXLab-Open-SDK-Quick-Start-GP200.pdf) for examples and testing instructions.
