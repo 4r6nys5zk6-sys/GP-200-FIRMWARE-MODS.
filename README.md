@@ -207,9 +207,12 @@ Choose **[Classic or Modern](#choose-classic-or-modern)** in the installer. Both
 <details>
 <summary><strong>How to Install</strong></summary>
 
+https://github.com/user-attachments/assets/d4aaa495-c312-4229-8ff8-eb642680474c
 ## 1\. Prepare the files
 
-<!-- INSTALL_VIDEO | Replace this entire line with the GitHub attachment URL for Install GP-200 Custom 0.8.5 (1:00). -->
+
+
+
 
 1. Back up your presets and drum patterns. Keep the original `.nam` and `.fxlab` files.
 2. Open [GP200_Custom_0.8.5.html](GP200_Custom_0.8.5.html) on GitHub, click **Download raw file** and open the saved HTML in **Chrome or Edge** on your computer.
