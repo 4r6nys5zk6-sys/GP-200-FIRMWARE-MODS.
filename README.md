@@ -1,6 +1,8 @@
 # GP-200 · Custom 0.8.5
 
-**[Download the Custom 0.8.5 generator](GP200_Custom_0.8.5.html)** · [What’s new](#version-085) · [Installation guide](#1-prepare-the-files)
+![GP-200 Custom Firmware 0.8.5 in Modern view. The preset splits into NAM and Parametric EQ on path A and AMP and CAB on path B, then rejoins for chorus, delay and reverb.](assets/banner-modern-085.png)
+
+**[Download the Custom 0.8.5 installer](GP200_Custom_0.8.5.html)** · [What’s new](#version-085) · [Installation guide](#1-prepare-the-files)
 
 > **Before installing on your Valeton GP-200**
 >
@@ -8,7 +10,7 @@
 > * Keep a copy of the stock firmware. You can [return to stock](#return-to-stock-firmware).
 > * **GP-200JR and GP-200LT are not supported.**
 >
-> **Use at your own risk.** Back up your presets, NAM models and FX Lab effects before updating.
+> **Use at your own risk.** Back up your presets and drum patterns. Keep the original NAM models and FX Lab effect files.
 
 ## Acknowledgements
 
@@ -25,6 +27,7 @@ Special thanks to [Thomas (tntexplosivesltd)](https://github.com/tntexplosiveslt
 </tr>
 </table>
 
+* **[Direct USB installation](#1-prepare-the-files)** updates the GP-200 from Chrome or Edge. You can also download a BIN for the Valeton updater.
 * **[FX Lab](docs/fxlab.md)** lets you build and install your own effects.
 * **[Native NAM support](docs/NAM.md)** lets you load up to 32 compatible 48 kHz NAM A2 Lite models.
 * **[Universal Blocks](docs/effect-blocks.md)** expand the available effect combinations and routing options.
@@ -48,7 +51,7 @@ Special thanks to [Thomas (tntexplosivesltd)](https://github.com/tntexplosiveslt
 
 ## Version 0.8.5
 
-Choose **[Classic or Modern](#choose-classic-or-modern)** when generating your BIN. Both styles have the same features. Here’s the same preset in **Footswitch** view.
+Choose **[Classic or Modern](#choose-classic-or-modern)** in the installer. Both styles have the same features. Here’s the same preset in **Footswitch** view.
 
 | Classic | Modern |
 | :---: | :---: |
@@ -61,6 +64,7 @@ Choose **[Classic or Modern](#choose-classic-or-modern)** when generating your B
 </tr>
 </table>
 
+- **[Update over USB](#4-update-over-usb)** directly from the installer. On compatible firmware, you can keep your installed NAM models and FX Lab effects.
 - **Footswitch** shows preset and Scene names, CTRL assignments and tap tempo. Built-in preset names replace the TNT patch names option.
 - **[Edit and save Scenes](docs/scenes.md#save-a-scene-on-custom-085)** directly on the pedal.
 - **[Footswitch colors](docs/led-colors.md)** let you choose independent ON and OFF colors for each switch.
@@ -201,12 +205,119 @@ Choose **[Classic or Modern](#choose-classic-or-modern)** when generating your B
 </details>
 
 <details>
-<summary><strong>Video guides</strong></summary>
+<summary><strong>How to Install</strong></summary>
 
-**Custom 0.8.5**
+## 1\. Prepare the files
+
+<!-- INSTALL_VIDEO | Replace this entire line with the GitHub attachment URL for Install GP-200 Custom 0.8.5 (1:00). -->
+
+1. Back up your presets and drum patterns. Keep the original `.nam` and `.fxlab` files.
+2. Open [GP200_Custom_0.8.5.html](GP200_Custom_0.8.5.html) on GitHub, click **Download raw file** and open the saved HTML in **Chrome or Edge** on your computer.
+3. Close other MIDI apps and tabs. Connect one GP-200 by USB in **normal playing mode**.
+
+## 2\. Load the firmware
+
+Click **Choose firmware BIN** and select a GP-200 file. Wait for the installer to recognize it.
+
+- **Stock** — Download **1.8.0** or **1.8.2** from [Valeton](https://www.valeton.net/download/). If needed, extract the `.bin` from the ZIP.
+- **TNT** — Use a recognized BIN from [TNT Patcher 1.0](https://github.com/tntexplosivesltd/gp200-patcher).
+- **Custom** — A compatible BIN also loads its NAM catalog and supported TNT options.
+
+![The installer recognizes a stock GP-200 1.8.2 BIN](assets/install-load.png)
+
+## 3\. Set up your update
+
+Skip the optional NAM section unless you want to [prepare a new catalog](#choose-your-nam-catalog).
+
+### Choose Classic or Modern
+
+Click either preview under **3. Generate your BIN**. To switch styles later, run the installer again.
+
+![Modern selected, with both preservation options on, First migration, Update and Download BIN](assets/install-generate.png)
+
+**Both boxes start checked.** Choose settings based on the firmware already on the pedal, even if you opened a different BIN.
+
+| What you want to do | Settings |
+| --- | --- |
+| Install Custom for the first time from stock | **Uncheck both boxes.** The installer uses the NAM catalog shown in the HTML. |
+| Keep installed NAM models | Leave **Preserve installed NAM models** checked. All 32 slots on the pedal take priority. |
+| Use the NAM catalog in the HTML | Uncheck **Preserve installed NAM models**. An empty catalog clears all slots. |
+| Keep installed FX Lab effects | Leave **Preserve installed FX Lab effects** checked. For older firmware, see **First migration** below. |
 
 <details>
-<summary>Set up eight Scenes · 1:07</summary>
+<summary><strong>First migration from earlier Custom firmware</strong></summary>
+
+If your firmware can list FX Lab effects but cannot read them back, expand **First migration** in the installer. Select the original `.fxlab` files for **all installed effects**. They must match the installed revisions. On later updates, compatible firmware supplies the effects directly.
+
+If a preservation check fails, stop and check your files and USB connection. Only turn off an unsupported option if you have nothing to preserve or are prepared to replace that content. Turning off FX Lab preservation replaces installed effects.
+
+</details>
+
+## 4\. Update over USB
+
+1. Click **Update** and allow **MIDI and SysEx** access if prompted.
+2. Review the style, NAM slots and FX Lab destinations. If anything is missing, click **Cancel**.
+3. Click **Confirm update**. Keep the browser open and leave power and USB connected while the pedal restarts.
+4. Wait for **GP-200 reconnected**. Check the verification results for each option you selected. If verification fails, inspect the affected catalog before trying again.
+
+![The GP-200 reconnects after verifying 32 NAM slots and two FX Lab effects in this example](assets/install-result.png)
+
+<details>
+<summary><strong>Optional · Add or replace NAM models</strong></summary>
+
+### Choose your NAM catalog
+
+You can add up to **32 NAM A2 Lite models at 48 kHz**. Keep models in their original slots when existing presets depend on them.
+
+1. Select a **Position** or click a numbered slot.
+2. Click **Choose NAM file** and open a `.nam` model. Check the name and model count.
+3. To change the label, edit **Name on the GP200** and click **Rename**. **Clear** empties only the selected slot.
+4. Uncheck **Preserve installed NAM models on Update** to install this catalog.
+
+![Example NAM catalog with Clean Combo in slot 1 and Lead Stack in slot 2](assets/install-catalog.png)
+
+</details>
+
+<details>
+<summary><strong>Alternative · Download a BIN and use the Valeton updater</strong></summary>
+
+### Download the BIN
+
+**Download BIN** saves a file without connecting to the pedal. It uses the style and NAM catalog shown in the HTML. Both preservation options apply only to **Update**. The downloaded BIN does not include your installed FX Lab effects.
+
+Close the browser before opening the official Valeton software. Use the generated Custom BIN and follow the updater instructions. Keep power and USB connected until the pedal restarts.
+
+- **Normal mode** — Select a stock preset without custom routing, Scenes or universal blocks. Open the firmware update option in the Valeton software. [Video example](https://www.youtube.com/watch?v=BXEqpVEbuQk)
+- **Manual update mode** — With USB connected and power disconnected, hold the two upper middle footswitches and the **PARA** knob while reconnecting power. Select the generated BIN in the official updater.
+
+</details>
+
+<details>
+<summary><strong>Recovery and return to stock firmware</strong></summary>
+
+### Recovery after an interrupted update
+
+If the GP-200 already shows **Firmware Update/Restore**, keep it powered and restore a stable USB connection. In the HTML, load a compatible BIN, check the selected NAM catalog, then open **Recovery** and check **The pedal already shows Firmware Update/Restore**. Click **Update** to perform a full installation. Recovery disables both preservation options because the installer cannot read the pedal’s catalogs in this mode.
+
+### Return to stock firmware
+
+Use the **official Valeton updater** with the original [GP-200 stock BIN](https://www.valeton.net/download/). Opening a stock BIN in the Custom installer generates Custom firmware. Restore compatible backups after the pedal restarts. [Valeton GP-200 FAQ](https://www.valeton.net/gp-200-faq/)
+
+</details>
+
+</details>
+
+<details>
+<summary><strong>How to Use the Custom Features</strong></summary>
+
+Choose a feature below. Open a video to watch it here, follow the illustrated guide or download the MP4. Classic and Modern use the same controls.
+
+### Scenes and Footswitches
+
+[Set up eight Scenes](docs/scenes.md) in one preset. Assign A–H to the eight footswitches in **GLOBAL → Footswitch → Scenes**. Tap the active Scene again to return to BASE. All eight Hold actions can stay free.
+
+<details>
+<summary>Video · Set up eight Scenes · 1:07</summary>
 
 https://github.com/user-attachments/assets/e443f3de-51d3-427b-929f-b88121dc57b1
 
@@ -214,8 +325,12 @@ https://github.com/user-attachments/assets/e443f3de-51d3-427b-929f-b88121dc57b1
 
 </details>
 
+In **GLOBAL → Display**, use **QUICK 1** to select Play View, **QUICK 2** to pick a Scene and **QUICK 3** to choose its name. Confirm **SAVE** to keep the names with the preset.
+
+<td width="32%"><a href="docs/scenes.md#2-play-view-and-scene-names"><img src="docs/images/scenes/play-view.png" width="248" alt="Play View with Scene E, Lead, active"></a></td>
+
 <details>
-<summary>Play View and Scene names · 0:54</summary>
+<summary>Video · Play View and Scene names · 0:54</summary>
 
 https://github.com/user-attachments/assets/e85a72a2-72de-4269-afb1-fb2508c50326
 
@@ -223,8 +338,10 @@ https://github.com/user-attachments/assets/e85a72a2-72de-4269-afb1-fb2508c50326
 
 </details>
 
+To edit a Scene, select it, press **PARA** and adjust the sound. Confirm **SAVE** on the pedal. On/off states and parameter values can differ by Scene. Effect models, block order and routing are shared with BASE and all Scenes.
+
 <details>
-<summary>Edit and save a Scene · 1:04</summary>
+<summary>Video · Edit and save a Scene without changing BASE · 1:04</summary>
 
 https://github.com/user-attachments/assets/576f96c0-d9cc-4a2c-a1bc-538ca0f5f2db
 
@@ -232,17 +349,10 @@ https://github.com/user-attachments/assets/576f96c0-d9cc-4a2c-a1bc-538ca0f5f2db
 
 </details>
 
-<details>
-<summary>ON and OFF colors · 1:04</summary>
-
-https://github.com/user-attachments/assets/f886c11b-d54b-4419-be0f-f4d71fca4b97
-
-[Open guide](docs/led-colors.md#set-on-and-off-colors-on-custom-085) · [Download MP4](docs/assets/GP200-085-04-LED-Colors-EN.mp4?raw=true)
-
-</details>
+To switch an effect while staying in the same Scene, assign **CTRL 1** to a footswitch. The example uses **FS1** for the amp in place of the shortcut to Scene E. The Scene stays in the preset.
 
 <details>
-<summary>CTRL and Scenes · 1:05</summary>
+<summary>Video · Use CTRL with Scenes · 1:05</summary>
 
 https://github.com/user-attachments/assets/04782df2-9548-40fd-83f0-793568582bac
 
@@ -250,10 +360,23 @@ https://github.com/user-attachments/assets/04782df2-9548-40fd-83f0-793568582bac
 
 </details>
 
-**Routing, drums and looper**
+[Footswitch LED colors](docs/led-colors.md) let you choose separate ON and OFF colors for each switch, preview changes and restore the defaults.
 
 <details>
-<summary>Universal Blocks · 0:35</summary>
+<summary>Video · Choose ON and OFF colors · 1:04</summary>
+
+https://github.com/user-attachments/assets/f886c11b-d54b-4419-be0f-f4d71fca4b97
+
+[Open guide](docs/led-colors.md#set-on-and-off-colors-on-custom-085) · [Download MP4](docs/assets/GP200-085-04-LED-Colors-EN.mp4?raw=true)
+
+</details>
+
+### Presets and Signal Routing
+
+[Universal Blocks](docs/effect-blocks.md) let you choose an effect family for any block.
+
+<details>
+<summary>Video · Universal Blocks · 0:35</summary>
 
 https://github.com/user-attachments/assets/5325ce1e-f967-4a67-a132-27fcc1ac0032
 
@@ -261,8 +384,12 @@ https://github.com/user-attachments/assets/5325ce1e-f967-4a67-a132-27fcc1ac0032
 
 </details>
 
+[Dual Chain](docs/dual-chain.md) splits the signal into paths **A** and **B**. Adjust the blend, pan, sample alignment and polarity for your setup.
+
+<img src="docs/images/dual-chain/06.png" width="480" alt="Parallel paths with NAM and EQ on A and AMP and CAB on B">
+
 <details>
-<summary>Dual Chain · 2:05</summary>
+<summary>Video · Dual Chain · 2:05</summary>
 
 https://github.com/user-attachments/assets/af31792b-0b73-4f4e-9256-fcef358a45a3
 
@@ -270,138 +397,9 @@ https://github.com/user-attachments/assets/af31792b-0b73-4f4e-9256-fcef358a45a3
 
 </details>
 
-<details>
-<summary>Drum Grid · 2:51</summary>
+### NAM A2 Lite
 
-https://github.com/user-attachments/assets/a5fb87cd-5086-4092-88f0-d9f651033577
-
-[Open guide](docs/drum-grid.md) · [Download MP4](docs/assets/GP200-Drum-Grid-EN.mp4?raw=true)
-
-</details>
-
-<details>
-<summary>Looper Sync On · 3:29</summary>
-
-https://github.com/user-attachments/assets/b5cde7b2-6f2b-4479-b698-ad1e435185ce
-
-[Open guide](docs/sync-on.md) · [Download MP4](docs/assets/GP200-Looper-Sync-EN-Reading.mp4?raw=true)
-
-</details>
-
-<details>
-<summary>Looper Sync Auto · 2:51</summary>
-
-https://github.com/user-attachments/assets/a0adc19c-03bb-4bfa-b8b8-bc9a90f9c402
-
-[Open guide](docs/sync-auto.md) · [Download MP4](docs/assets/GP200-Looper-Sync-Auto-EN.mp4?raw=true)
-
-</details>
-
-**Earlier releases**
-
-<details>
-<summary>Capture Scenes (0.8.4) · 1:54</summary>
-
-https://github.com/user-attachments/assets/68e89d5d-3a6b-4e8e-8c40-50a968e367ce
-
-[Open guide](docs/scenes.md) · [Download MP4](docs/assets/GP200-Scenes-EN.mp4?raw=true)
-
-</details>
-
-<details>
-<summary>Single-color LEDs (earlier releases) · 0:53</summary>
-
-https://github.com/user-attachments/assets/5c31c38d-ff78-44fb-aaa9-0368f7e07036
-
-[Open guide](docs/led-colors.md) · [Download MP4](docs/assets/GP200-LED-Colors-EN.mp4?raw=true)
-
-</details>
-
-</details>
-
-<details>
-<summary><strong>How to Install</strong></summary>
-
-## 1\. Prepare the files
-
-1. Back up your presets and keep the original NAM and FX Lab files. Updating firmware can replace installed models and effects.
-2. Open [`GP200_Custom_0.8.5.html`](GP200_Custom_0.8.5.html) on GitHub and click **Download raw file**. Save the HTML file to your computer.
-3. Choose **one** compatible GP-200 firmware file as your starting point.
-    * **Stock:** Download firmware **1.8.0** or **1.8.2** from the [Valeton download page](https://www.valeton.net/download/). If it comes in a ZIP file, extract the `.bin` first.
-    * **TNT:** Use a recognized BIN generated by [Thomas’s TNT Patcher 1.0](https://github.com/tntexplosivesltd/gp200-patcher).
-    * **Custom:** Use a compatible BIN from a previous Custom Firmware release to recover the NAM catalog stored in that file.
-
-## 2\. Generate the custom BIN
-
-### Load the firmware
-
-Open `GP200_Custom_0.8.5.html` in a desktop browser. Click **Choose firmware BIN** and select the `.bin` from step 1. Wait for the generator to confirm the source firmware or reopen your Custom BIN. If the check fails, verify the model and firmware version before continuing.
-
-![Custom 0.8.5 with a verified stock GP-200 1.8.2 BIN](assets/install-load.png)
-
-### Choose your NAM catalog
-
-**Keeping the models currently on your GP-200?** Skip the manual steps below and use the USB copy button in the next section. Keep the pedal in **normal mode** until the download finishes.
-
-**Building or editing a catalog?** You can include up to 32 compatible **48 kHz NAM A2 Lite** models. If you don't use NAM, you can leave the catalog empty.
-
-1. Select a slot under **Position** or click a numbered slot in the list.
-2. Click **Choose NAM file** and select a `.nam` file. It loads directly into the selected slot. Check the name and model count on the right.
-3. To change the display name, edit **Name on the GP200** and click **Rename**. Use **Clear** to empty the selected slot. The other slots keep their numbers.
-4. Repeat for each model. Keep existing models in the same slots if your presets already use them.
-
-![Optional NAM catalog with NAM 01 selected, the file picker, Rename and Clear controls, and the empty slot list](assets/install-catalog.png)
-
-### Choose Classic or Modern
-
-In **3. Generate your BIN**, use **Firmware appearance** to choose a style.
-
-* **Classic** keeps the blue preset header and outlined footswitches.
-* **Modern** uses a dark header, solid colors and gray icons for bypassed effects.
-
-![Firmware appearance set to Modern, with both download options](assets/install-generate.png)
-
-To switch styles later, reopen your saved BIN in the generator, choose the other style and install the new BIN. If you have changed the NAM catalog on your pedal, use the USB copy option below to keep those changes.
-
-### Download the BIN
-
-| What you want to keep | Which button to use |
-| --------------------- | ------------------- |
-| The models currently on your pedal | **Copy NAM from GP-200 & download BIN** — Connect the GP-200 by USB in normal mode. Use Chrome or Edge, allow MIDI / SysEx access and wait for all 32 slots to be verified. The pedal's catalog replaces the one shown above. |
-| The catalog shown in the configurator, including an empty catalog | **Download Custom 0.8.5 BIN** — No USB connection is needed. The BIN includes exactly the slots shown in the configurator. |
-
-> **Before installing:** If the USB copy fails, stop and retry. The standard download button does not read the pedal. Installing a BIN with an empty catalog will replace the NAM models on your GP-200.
-
-The filename includes the style you chose. A name ending in `_NAM_4.bin` means the file contains four models. Reopen it with **Choose firmware BIN** to check model names and slot numbers before installing. **Download manifest** saves an optional JSON file listing your models, slots and selected style.
-
-## 3\. Install the BIN on the GP\-200
-
-Use the **official Valeton updater** for the firmware. The public generator only reads NAM slots over USB. Use **Load FX Lab** in the Custom Editor or the separate FX Lab loader to install individual effects.
-
-***OPTION 1***
-
-1. Connect the GP-200 to your computer via USB and disconnect the pedal's power supply.
-2. Hold the **two upper middle footswitches** and the **PARA** knob. Reconnect the power supply while holding all three controls to enter firmware update mode.
-3. Open the official GP-200 update software. When it detects the pedal, select the **generated** Custom 0.8.5 `.bin` file and start the update.
-4. Keep USB and power connected until the update finishes. When the pedal restarts, check your presets and NAM slots.
-
-***OPTION 2*** [Video example](https://www.youtube.com/watch?v=BXEqpVEbuQk)
-
-1. Leave the GP-200 powered on in normal mode and connect it to your computer via USB.
-2. **Select a stock preset without custom routing, Scenes or universal blocks.**
-3. Open the firmware update option in the official Valeton software and select the **generated** Custom 0.8.5 `.bin` file and start the update.
-4. Keep USB and power connected until the update finishes. When the pedal restarts, check your presets and NAM slots.
-
-### Return to stock firmware
-
-Repeat the installation procedure using the **official Valeton GP-200 stock BIN**. After the pedal restarts, restore your backed-up presets as needed. If the pedal stays on **Firmware Update/Restore** after an interrupted update, reconnect it with stable power and USB and run the update again. [Valeton GP-200 FAQ](https://www.valeton.net/gp-200-faq/)
-
-</details>
-
-<details>
-<summary><strong>How to use the new functions</strong></summary>
-
-Follow the examples on your GP-200. The screenshots show which buttons to press and which knobs to turn.
+Load compatible 48 kHz models with the [installer](#choose-your-nam-catalog) or the [Custom Editor](https://github.com/Goaltoday/GP200_Custom_Editor). On the pedal, choose [NAM](docs/NAM.md) in the family selector and select a loaded model.
 
 ### FX Lab — Create and install your own effects
 
@@ -414,63 +412,60 @@ Follow the examples on your GP-200. The screenshots show which buttons to press 
 
 **Note:** Only use effects from trusted sources and back up your presets before replacing any effect.
 
-### NAM A2 Lite
+### Looper
 
-* Load NAM A2 files when generating the custom firmware or use the [Custom editor](https://github.com/Goaltoday/GP200_Custom_Editor)
-* [NAM A2 Lite](docs/NAM.md) — Choose NAM in the family selector, then select a model you have loaded.
+![Looper sync settings](assets/syncmodes.PNG)
 
-### Presets and signal routing
+[Looper Sync On](docs/sync-on.md) records at the preset tempo. Choose Bar or Beat timing and use Undo and Redo on overdubs.
 
-* [Universal Blocks](docs/effect-blocks.md) — It is possible to use any block to load a family of effects.
-* [Dual Chain](docs/dual-chain.md) — Two signal paths, **A and B**, with controls for blending, pan, sample alignment, and polarity.
+<details>
+<summary>Video · Looper Sync On · 3:29</summary>
 
-  <img src="docs/images/dual-chain/06.png" width="480" alt="Parallel paths with NAM and EQ on A and AMP and CAB on B">
+https://github.com/user-attachments/assets/b5cde7b2-6f2b-4479-b698-ad1e435185ce
 
-### Scenes and footswitches
+[Open guide](docs/sync-on.md) · [Download MP4](docs/assets/GP200-Looper-Sync-EN-Reading.mp4?raw=true)
 
-* [Scenes](docs/scenes.md) — Set up A–H and BASE. Edit a Scene with **PARA** and confirm **SAVE** on the pedal. You can leave all eight Hold actions free.
-* [Footswitch LED colors](docs/led-colors.md) — Choose separate ON and OFF colors for each switch, preview changes and restore defaults.
+</details>
 
-[![Play View showing Scene E Lead active and Scene A Clean on FS5](docs/images/scenes/play-view.png)](docs/scenes.md#2-play-view-and-scene-names)
+With [Looper Sync Auto](docs/sync-auto.md), record a phrase at your own pace, correct the bar count and sync the drums to the loop.
 
-The controls work the same way in Classic and Modern. Colors and labels may look different in older videos.
+<details>
+<summary>Video · Looper Sync Auto · 2:51</summary>
 
-| Custom 0.8.5 video guides in English | MP4 |
-| --- | --- |
-| [Set up eight Scenes](docs/scenes.md#1-set-up-eight-scenes) | [Download · 1:07](docs/assets/GP200-085-01-Eight-Scenes-EN.mp4?raw=true) |
-| [Play View and Scene names](docs/scenes.md#2-play-view-and-scene-names) | [Download · 0:54](docs/assets/GP200-085-02-Play-View-Scene-Names-EN.mp4?raw=true) |
-| [Edit and save a Scene without changing BASE](docs/scenes.md#save-a-scene-on-custom-085) | [Download · 1:04](docs/assets/GP200-085-03-Edit-Save-Scene-EN.mp4?raw=true) |
-| [Choose ON and OFF colors](docs/led-colors.md#set-on-and-off-colors-on-custom-085) | [Download · 1:04](docs/assets/GP200-085-04-LED-Colors-EN.mp4?raw=true) |
-| [Use CTRL with Scenes](docs/scenes.md#6-use-ctrl-with-scenes) | [Download · 1:05](docs/assets/GP200-085-05-CTRL-and-Scenes-EN.mp4?raw=true) |
+https://github.com/user-attachments/assets/a0adc19c-03bb-4bfa-b8b8-bc9a90f9c402
 
-### Looper sync modes
+[Open guide](docs/sync-auto.md) · [Download MP4](docs/assets/GP200-Looper-Sync-Auto-EN.mp4?raw=true)
 
-![](assets/syncmodes.PNG)
+</details>
 
-* [Looper Sync On and Undo/Redo](docs/sync-on.md) — Record to the preset tempo, choose Bar or Beat timing, and use Undo and Redo on overdubs.
-* [Looper Sync Auto](docs/sync-auto.md) — Record a phrase at your own pace, correct the bar count and sync the drums to the loop.
+#### Undo and Redo with footswitch A
 
+* **Tap A while overdubbing** to discard the entire current overdub, even if it spans multiple loop cycles. Recording restarts at the beginning of the next cycle.
+* **Tap A during playback** to remove the last recorded overdub.
+* **Hold A** to restore the last discarded overdub.
+* **Hold A while waiting to retry** to restore the discarded overdub and cancel the automatic retry.
 
-### New Undo / Redo — Footswitch A
-
-* **Tap A while overdubbing:** Discards the entire current overdub, even if it spans multiple loop cycles, and automatically restarts recording at the beginning of the next cycle.
-* **Tap A during playback:** Removes the last recorded overdub.
-* **Hold A:** Restores the last discarded overdub (Redo).
-* **Hold A while waiting to retry:** Restores the discarded overdub and cancels the automatic retry.
-
-The original loop remains intact, and drum synchronization is preserved.
-**Limitation:** One level of Undo/Redo. Recording a new overdub replaces the previous undo history.
+The original loop stays intact and the drums stay in sync. You can undo one overdub at a time. Recording a new overdub replaces the previous undo history.
 
 ### Drums
 
-* [Drum Grid Editor](docs/drum-grid.md) — Add or remove hits, adjust velocity, change the pattern length and save the drum bank.
+Use the [Drum Grid Editor](docs/drum-grid.md) to add or remove hits, adjust velocity, change the pattern length and save the drum bank.
 
-  <img src="docs/images/drum-grid/08.png" width="480" alt="Drum Grid playing the snare hit on step 7 of Classic Rock 1">
+<img src="docs/images/drum-grid/08.png" width="480" alt="Drum Grid playing the snare hit on step 7 of Classic Rock 1">
+
+<details>
+<summary>Video · Drum Grid · 2:51</summary>
+
+https://github.com/user-attachments/assets/a5fb87cd-5086-4092-88f0-d9f651033577
+
+[Open guide](docs/drum-grid.md) · [Download MP4](docs/assets/GP200-Drum-Grid-EN.mp4?raw=true)
+
+</details>
 
 </details>
 
 <details>
-<summary><strong>Third party how-to videos</strong></summary>
+<summary><strong>Third-party Tutorials</strong></summary>
 
 * [Billy Tone Match](https://www.youtube.com/watch?v=EizMDRibHA4)
 * [Alex Machado](https://www.youtube.com/watch?v=DIJpO5mAZ0A)
